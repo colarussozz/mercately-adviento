@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24 razones para conectar · Mercately</title>
+<meta name="claude:search" content="Calendario de adviento interactivo de Navidad 2026 con 24 sorpresas, encuestas y mensajes para clientes o prospectos. Se abre sorpresa por sorpresa, con datos de impacto por industria y una carta final. Fondo azul oscuro con nieve y amarillo.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta oficial Mercately: Curious Blue, Athens Gray, Supernova. Poppins. Espaciado múltiplo de 8. */
+:root{--navy:#0C2C45;--n900:#124568;--b400:#43B4ED;--b500:#198FCC;--b600:#0E7BBB;--b100:#E2F1FC;--y300:#FEDB4B;--g50:#F6F8F9;--g100:#F0F2F4;--g400:#889BA8}
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0,#124568 0,#0C2C45 60%);color:var(--g100);min-height:100vh;overflow-x:hidden;line-height:1.6}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-16px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(24px)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}*{animation:none!important;transition:none!important}}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 16px 96px}
+.brand{font-weight:700;font-size:24px;letter-spacing:-.5px;color:#fff;display:flex;align-items:center;gap:8px}
+
+.hero{text-align:center;padding:48px 0 32px}
+.hero small{color:var(--b400);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1.1;margin:8px 0 16px;color:#fff}
+.claim{color:var(--y300);font-weight:500;font-size:18px;margin-bottom:16px}
+.hero p.w{max-width:600px;margin:0 auto 24px;color:var(--b100)}
+.btn{font:600 16px Poppins,sans-serif;border:0;border-radius:24px;padding:12px 32px;background:var(--y300);color:var(--navy);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--b400)}
+.prog{max-width:320px;margin:24px auto 0;font-size:14px;color:var(--b100)}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}.bar b{display:block;height:100%;background:var(--y300);width:0;transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+.door{position:relative;aspect-ratio:1;border:0;border-radius:8px;background:var(--b100);color:var(--navy);font:700 32px Poppins,sans-serif;cursor:pointer;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.door:before{content:"";position:absolute;left:0;right:0;top:0;height:24%;background:repeating-linear-gradient(90deg,var(--b400) 0 12px,#fff 12px 24px)}
+.door span{position:relative;top:12%}
+.door:hover:not(.lock){transform:translateY(-4px) rotate(-1deg);box-shadow:0 16px 24px rgba(0,0,0,.3)}
+.door.lock{background:rgba(255,255,255,.08);color:var(--g400);cursor:not-allowed}.door.lock:before{opacity:.25}
+.door.lock svg{position:absolute;right:8px;bottom:8px;width:16px;height:16px}
+.door.done{background:var(--y300)}.door.done:after{content:"✓";position:absolute;right:8px;bottom:4px;font-size:16px}
+.note{margin-top:32px;font-size:12px;color:var(--g400);text-align:center}
+.note label{display:flex;gap:8px;justify-content:center;align-items:flex-start;cursor:pointer;max-width:560px;margin:8px auto 0;text-align:left}
+dialog{margin:auto;border:0;border-radius:24px;max-width:560px;width:calc(100% - 32px);padding:0;background:var(--g50);color:var(--navy);overflow:hidden}
+dialog::backdrop{background:rgba(12,44,69,.8)}
+.dh{height:24px;background:repeating-linear-gradient(90deg,var(--b400) 0 16px,#fff 16px 32px)}
+.dc{padding:24px 32px 32px;max-height:80vh;overflow:auto}
+.dc .k{color:var(--b600);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.dc h2{font-size:24px;margin:8px 0;color:var(--navy)}.dc p.t{font-size:16px;margin-bottom:16px}
+.x{position:absolute;right:16px;top:32px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--navy)}
+.card{background:var(--b100);border-radius:16px;padding:16px;margin:16px 0;font-size:14px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.stat{flex:1;min-width:152px;background:var(--navy);color:#fff;border-radius:16px;padding:16px}.stat b{display:block;font-size:32px;color:var(--y300);line-height:1.2}.stat span{font-size:14px}
+.fine{font-size:12px;color:#546775;margin-top:8px}
+.opts{display:grid;gap:8px;margin:16px 0}
+.opt{text-align:left;border:1.5px solid var(--b400);background:#fff;border-radius:16px;padding:12px 16px;font:500 14px Poppins,sans-serif;color:var(--navy);cursor:pointer;transition:.2s}
+.opt:hover,.opt.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=text],textarea{width:100%;border:1.5px solid #B2BEC7;border-radius:16px;padding:12px 16px;font:400 16px Poppins,sans-serif;margin:8px 0;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:16px 0}.res b{color:var(--y300)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tree{display:block;margin:16px auto;width:200px}
+.letter p{margin-bottom:16px}.letter h3{font-size:24px;line-height:1.3;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--y300);color:var(--navy);padding:8px 24px;border-radius:24px;font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}.toast.on{opacity:1}
+.pv{position:fixed;left:8px;bottom:8px;z-index:8;background:#fff;color:var(--navy);border-radius:16px;padding:8px 16px;font-size:12px;max-width:264px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pv summary{cursor:pointer;font-weight:600}.pv label{display:block;margin-top:8px}.pv select,.pv input{width:100%;font:12px Poppins;padding:4px;margin-top:2px}
+.wlc{max-width:560px;animation:rise .8s both}.wlc .kk{color:var(--b400);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase}.wlc h1{font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1.15;color:#fff;margin:8px 0 16px}.wlc p.wt{color:var(--b100);margin-bottom:16px}.wlc .btn{margin-top:8px}@keyframes rise{from{opacity:0;transform:translateY(16px)}}.wlc.out{opacity:0;transform:translateY(-16px);transition:opacity .5s,transform .5s}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.btn.ready{animation:rdy .6s 2}@keyframes rdy{50%{transform:scale(1.08)}}#sdc .stat{background:var(--navy)}#sdc .btn{margin-top:16px}.fx{height:64px;margin:8px 0 0}.fx svg{height:64px;width:auto;overflow:visible}.fx .st,.fx .sn{transform-box:fill-box;transform-origin:center}.fx .st{animation:tw 1.6s ease-in-out infinite}.fx .dt{animation:bn 1s ease-in-out infinite}.fx .gf{animation:hop 1.8s ease-in-out infinite}.fx .sn{animation:sp 6s linear infinite}@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}@keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}@keyframes sp{to{transform:rotate(360deg)}}.fu{animation:rise .8s .2s both}
+.dc .nx{display:block;margin-top:24px}#intro{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;padding:32px 0}
+.env{position:relative;width:256px;height:168px;background:var(--b100);border-radius:8px;cursor:pointer;box-shadow:0 24px 40px rgba(0,0,0,.4);transition:transform .3s;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.env .flap{position:absolute;left:0;top:0;width:100%;height:96px;background:var(--b400);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:2}
+.env.open .flap{transform:rotateX(180deg)}
+.env .seal{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--y300);color:var(--navy);display:grid;place-items:center;font-size:20px;z-index:3;transition:opacity .3s}
+.env.open .seal{opacity:0}.hintx{color:var(--b100);font-size:14px}
+.lc{background:var(--g50);color:var(--navy);border-radius:24px;padding:32px;max-width:640px;text-align:left;animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+.lc .kk{color:var(--b600);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase}.lc h2{font-size:32px;line-height:1.2;margin:8px 0 16px}.lc .q{font-weight:600;margin:24px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border:1.5px solid var(--b400);background:#fff;color:var(--navy);border-radius:24px;padding:4px 16px;font:500 14px Poppins,sans-serif;cursor:pointer}
+.chip.sel,.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+#prev{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:0 0 16px;font-size:14px}#prev b{color:var(--y300)}#prev .stat{background:rgba(255,255,255,.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.stat{animation:pop .5s both;animation-delay:calc(var(--i,0)*.2s)}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+[hidden]{display:none!important}
+.app{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:6;padding:8px 0 16px;background:linear-gradient(#0C2C45 70%,transparent)}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:24px;padding:4px}
+.tabs button{border:0;background:transparent;color:#fff;font:500 14px Poppins,sans-serif;border-radius:24px;padding:4px 16px;cursor:pointer}
+.tabs button[aria-current=true]{background:var(--y300);color:var(--navy);font-weight:600}
+.hero{padding:16px 0 8px!important}.hero h1{font-size:clamp(28px,5vw,44px)!important}
+.view{animation:rise .4s both}
+.ind h2{font-size:32px;margin:8px 0}.ind .stats{margin:16px 0}
+#edlg{max-width:560px;width:calc(100% - 32px);border-radius:24px;background:radial-gradient(120% 80% at 50% 0,#124568 0,#0C2C45 60%);color:var(--g100);text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.5)}#edlg .snow{position:absolute;overflow:hidden}#edlg .ewc{position:relative;z-index:1;padding:48px 32px;max-width:none}#edlg h1{font-size:clamp(24px,4.5vw,32px)}#edlg .fx{height:96px;margin:0 0 8px}#edlg .fx svg{height:96px}#edlg::backdrop{background:rgba(12,44,69,.85)}#edlg h1{margin-top:8px}
+.sent{text-align:center;animation:rise .6s both}.sent .ok{width:64px;height:64px;border-radius:50%;background:var(--y300);color:var(--navy);display:grid;place-items:center;font-size:32px;font-weight:700;margin:16px auto;animation:pop .5s both}@keyframes pop{from{transform:scale(.3);opacity:0}}.sent h2{margin:0 0 8px}.sent .res{text-align:left}.sent .tree{margin:8px auto}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+  <header class="app"><div class="brand" aria-label="Mercately"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169.34 34.972" role="img" aria-label="Mercately" style="height:28px;width:auto;display:block"><g style="color:#fff">
+      <g transform="translate(20.98,17.929)"><path d="M 1.522 3.045 C 2.363 3.045 3.045 2.363 3.045 1.522 C 3.045 0.682 2.363 0 1.522 0 C 0.682 0 0 0.682 0 1.522 C 0 2.363 0.682 3.045 1.522 3.045 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(10.267,17.929)"><path d="M 1.522 3.045 C 2.363 3.045 3.045 2.363 3.045 1.522 C 3.045 0.682 2.363 0 1.522 0 C 0.682 0 0 0.682 0 1.522 C 0 2.363 0.682 3.045 1.522 3.045 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(15.623,17.929)"><path d="M 1.522 3.045 C 2.363 3.045 3.045 2.363 3.045 1.522 C 3.045 0.682 2.363 0 1.522 0 C 0.682 0 0 0.682 0 1.522 C 0 2.363 0.682 3.045 1.522 3.045 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(40.395,8.272)"><path d="M 20.759 0.715 C 21.669 1.192 22.384 1.899 22.905 2.835 C 23.426 3.77 23.686 4.902 23.686 6.226 L 23.686 14.836 L 20.691 14.836 L 20.691 6.675 C 20.691 5.369 20.365 4.365 19.712 3.668 C 19.059 2.971 18.165 2.622 17.035 2.622 C 15.906 2.622 15.008 2.971 14.347 3.668 C 13.684 4.365 13.353 5.369 13.353 6.675 L 13.353 14.836 L 10.359 14.836 L 10.359 6.675 C 10.359 5.369 10.032 4.365 9.379 3.668 C 8.726 2.971 7.833 2.622 6.703 2.622 C 5.573 2.622 4.676 2.971 4.014 3.668 C 3.351 4.365 3.021 5.369 3.021 6.675 L 3.021 14.836 L 0 14.836 L 0 0.238 L 3.021 0.238 L 3.021 1.907 C 3.516 1.306 4.143 0.839 4.902 0.503 C 5.661 0.168 6.474 0 7.34 0 C 8.506 0 9.547 0.248 10.467 0.741 C 11.384 1.236 12.091 1.951 12.586 2.887 C 13.027 2.003 13.716 1.302 14.654 0.781 C 15.589 0.26 16.597 0 17.674 0 C 18.822 0 19.852 0.238 20.761 0.715 L 20.759 0.715 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(66.12,8.272)"><path d="M 14.281 8.664 L 3.127 8.664 C 3.215 9.83 3.648 10.765 4.425 11.472 C 5.202 12.18 6.156 12.532 7.286 12.532 C 8.91 12.532 10.058 11.853 10.729 10.493 L 13.988 10.493 C 13.548 11.835 12.746 12.935 11.591 13.792 C 10.433 14.65 8.998 15.076 7.286 15.076 C 5.889 15.076 4.639 14.764 3.538 14.135 C 2.434 13.508 1.569 12.624 0.942 11.484 C 0.315 10.345 0 9.024 0 7.524 C 0 6.024 0.304 4.702 0.913 3.564 C 1.522 2.424 2.38 1.546 3.484 0.927 C 4.587 0.308 5.855 0 7.286 0 C 8.716 0 9.89 0.3 10.968 0.901 C 12.045 1.502 12.885 2.346 13.484 3.432 C 14.085 4.517 14.385 5.767 14.385 7.18 C 14.385 7.726 14.349 8.221 14.279 8.664 L 14.281 8.664 Z M 11.234 6.226 C 11.216 5.114 10.819 4.221 10.042 3.55 C 9.265 2.879 8.301 2.542 7.153 2.542 C 6.112 2.542 5.22 2.873 4.477 3.536 C 3.736 4.199 3.293 5.094 3.153 6.224 L 11.234 6.224 L 11.234 6.226 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(83.21,8.27)"><path d="M 4.782 0.623 C 5.515 0.208 6.384 0 7.392 0 L 7.392 3.127 L 6.623 3.127 C 5.439 3.127 4.543 3.428 3.934 4.028 C 3.325 4.629 3.021 5.671 3.021 7.155 L 3.021 14.838 L 0 14.838 L 0 0.24 L 3.021 0.24 L 3.021 2.36 C 3.462 1.619 4.051 1.04 4.784 0.625 L 4.782 0.623 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(91.581,8.272)"><path d="M 0.913 3.564 C 1.522 2.424 2.366 1.546 3.444 0.927 C 4.521 0.308 5.757 0 7.153 0 C 8.92 0 10.381 0.421 11.539 1.258 C 12.694 2.097 13.478 3.293 13.882 4.848 L 10.623 4.848 C 10.359 4.125 9.934 3.558 9.351 3.153 C 8.768 2.746 8.035 2.544 7.151 2.544 C 5.916 2.544 4.93 2.981 4.197 3.856 C 3.464 4.73 3.097 5.954 3.097 7.526 C 3.097 9.099 3.464 10.327 4.197 11.208 C 4.93 12.091 5.913 12.532 7.151 12.532 C 8.9 12.532 10.056 11.763 10.623 10.226 L 13.882 10.226 C 13.458 11.711 12.664 12.889 11.498 13.764 C 10.333 14.638 8.884 15.076 7.153 15.076 C 5.757 15.076 4.521 14.764 3.444 14.135 C 2.366 13.508 1.522 12.624 0.913 11.484 C 0.304 10.345 0 9.024 0 7.524 C 0 6.024 0.304 4.702 0.913 3.564 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(106.682,8.27)"><path d="M 0.915 3.578 C 1.524 2.448 2.356 1.569 3.405 0.942 C 4.455 0.315 5.617 0 6.889 0 C 8.037 0 9.039 0.224 9.896 0.675 C 10.753 1.126 11.436 1.687 11.949 2.358 L 11.949 0.238 L 14.996 0.238 L 14.996 14.836 L 11.949 14.836 L 11.949 12.662 C 11.436 13.351 10.739 13.926 9.856 14.385 C 8.972 14.844 7.965 15.074 6.835 15.074 C 5.581 15.074 4.433 14.752 3.391 14.107 C 2.35 13.462 1.524 12.562 0.913 11.404 C 0.304 10.248 0 8.936 0 7.47 C 0 6.004 0.304 4.706 0.913 3.576 L 0.915 3.578 Z M 11.328 4.902 C 10.914 4.161 10.371 3.596 9.7 3.207 C 9.029 2.819 8.303 2.624 7.526 2.624 C 6.749 2.624 6.024 2.815 5.353 3.193 C 4.682 3.574 4.139 4.129 3.724 4.862 C 3.309 5.595 3.101 6.464 3.101 7.472 C 3.101 8.48 3.309 9.363 3.724 10.122 C 4.139 10.881 4.686 11.46 5.367 11.857 C 6.046 12.254 6.767 12.454 7.526 12.454 C 8.285 12.454 9.026 12.26 9.7 11.871 C 10.371 11.482 10.914 10.914 11.328 10.162 C 11.743 9.411 11.951 8.534 11.951 7.526 C 11.951 6.518 11.743 5.645 11.328 4.904 L 11.328 4.902 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(123.615,4.882)"><path d="M 4.768 6.092 L 4.768 14.173 C 4.768 14.72 4.896 15.114 5.152 15.353 C 5.409 15.591 5.845 15.711 6.464 15.711 L 8.319 15.711 L 8.319 18.227 L 5.936 18.227 C 4.575 18.227 3.534 17.909 2.809 17.274 C 2.083 16.639 1.723 15.605 1.723 14.175 L 1.723 6.094 L 0 6.094 L 0 3.63 L 1.723 3.63 L 1.723 0 L 4.77 0 L 4.77 3.63 L 8.319 3.63 L 8.319 6.094 L 4.77 6.094 L 4.768 6.092 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(132.912,8.272)"><path d="M 14.281 8.664 L 3.127 8.664 C 3.215 9.83 3.648 10.765 4.425 11.472 C 5.202 12.18 6.156 12.532 7.286 12.532 C 8.91 12.532 10.058 11.853 10.729 10.493 L 13.988 10.493 C 13.548 11.835 12.746 12.935 11.591 13.792 C 10.433 14.65 8.998 15.076 7.286 15.076 C 5.889 15.076 4.639 14.764 3.538 14.135 C 2.434 13.508 1.569 12.624 0.942 11.484 C 0.315 10.345 0 9.024 0 7.524 C 0 6.024 0.304 4.702 0.913 3.564 C 1.522 2.424 2.38 1.546 3.484 0.927 C 4.587 0.308 5.855 0 7.286 0 C 8.716 0 9.89 0.3 10.968 0.901 C 12.045 1.502 12.885 2.346 13.484 3.432 C 14.085 4.517 14.385 5.767 14.385 7.18 C 14.385 7.726 14.349 8.221 14.279 8.664 L 14.281 8.664 Z M 11.234 6.226 C 11.216 5.114 10.819 4.221 10.042 3.55 C 9.265 2.879 8.301 2.542 7.153 2.542 C 6.112 2.542 5.22 2.873 4.477 3.536 C 3.736 4.199 3.293 5.094 3.153 6.224 L 11.234 6.224 L 11.234 6.226 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(149.471,3.502)"><path d="M 3.021 0 L 3.021 19.605 L 0 19.605 L 0 0 L 3.021 0 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(154.476,8.51)"><path d="M 14.864 0 L 5.909 21.46 L 2.782 21.46 L 5.749 14.359 L 0 0 L 3.365 0 L 7.472 11.128 L 11.737 0 L 14.864 0 Z" fill="currentColor" fill-rule="nonzero" /></g>
+    </g>
+    <g style="color:#fff">
+      <g transform="translate(0,15.976)"><path d="M 12.582 13.896 C 12.576 13.602 12.538 13.315 12.472 13.039 C 12.121 11.595 10.984 10.457 9.539 10.106 C 9.237 10.034 8.922 9.994 8.598 9.994 L 3.986 9.994 C 3.466 9.994 3.043 9.571 3.043 9.051 C 3.043 8.97 3.053 8.892 3.071 8.82 L 3.079 8.794 L 4.073 5.068 L 4.906 1.945 L 4.906 1.941 L 4.92 1.895 C 4.95 1.777 4.966 1.653 4.966 1.524 C 4.966 0.683 4.285 0.002 3.444 0.002 C 2.746 0.002 2.159 0.469 1.979 1.108 L 1.969 1.144 L 0.138 8.011 C 0.048 8.343 0 8.694 0 9.055 C 0 9.379 0.038 9.696 0.112 9.996 C 0.535 11.743 2.109 13.039 3.986 13.039 L 8.598 13.039 C 8.608 13.039 8.62 13.039 8.63 13.039 C 9.127 13.055 9.527 13.458 9.539 13.956 L 9.539 18.997 L 20.587 13.037 L 30.307 13.037 C 32.184 13.037 33.758 11.741 34.181 9.994 C 34.253 9.692 34.293 9.377 34.293 9.053 C 34.293 8.692 34.245 8.341 34.155 8.009 L 32.314 1.106 C 32.134 0.469 31.547 0 30.85 0 C 30.008 0 29.327 0.681 29.327 1.522 C 29.327 1.651 29.343 1.773 29.373 1.893 L 31.22 8.822 C 31.238 8.896 31.248 8.974 31.248 9.053 C 31.248 9.573 30.826 9.996 30.305 9.996 L 20.17 9.996 C 19.934 9.998 19.71 10.056 19.509 10.156 L 19.425 10.202 L 12.58 13.896 L 12.582 13.896 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(22.512,0.034)"><path d="M 10.028 8.914 C 10.028 11.116 8.243 12.901 6.042 12.901 C 4.247 12.901 2.728 11.713 2.23 10.082 L 2.155 9.806 L 0.058 1.937 L 0.046 1.895 C 0.016 1.775 0 1.651 0 1.52 C 0 0.695 0.655 0.024 1.474 0 L 5 0 C 6 0 6.859 0.595 7.246 1.45 L 7.296 1.577 L 9.712 7.364 L 9.73 7.408 C 9.92 7.873 10.024 8.381 10.024 8.914 L 10.028 8.914 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(13.157,0)"><path d="M 7.821 7.817 L 7.861 7.967 C 7.935 8.271 7.973 8.588 7.973 8.914 C 7.973 11.116 6.188 12.901 3.986 12.901 C 1.785 12.901 0 11.116 0 8.914 C 0 8.606 0.036 8.305 0.102 8.017 L 0.17 7.756 L 1.933 1.142 C 2.103 0.485 2.698 0 3.407 0 L 4.563 0 C 5.258 0 5.845 0.467 6.028 1.104 L 7.817 7.815 L 7.821 7.817 Z" fill="currentColor" fill-rule="nonzero" /></g>
+      <g transform="translate(1.755,0.034)"><path d="M 0 8.914 C 0 11.116 1.785 12.901 3.986 12.901 C 5.781 12.901 7.3 11.713 7.799 10.082 L 7.873 9.806 L 9.97 1.937 L 9.982 1.895 C 10.012 1.775 10.028 1.651 10.028 1.52 C 10.028 0.695 9.373 0.024 8.554 0 L 5.028 0 C 4.028 0 3.169 0.595 2.782 1.45 L 2.732 1.577 L 0.317 7.364 L 0.298 7.408 C 0.108 7.873 0.004 8.381 0.004 8.914 L 0 8.914 Z" fill="currentColor" fill-rule="nonzero" /></g>
+    </g>
+    </svg></div>
+    <nav class="tabs" id="tabs" aria-label="Secciones"><button data-v="intro" aria-current="true">Mi carta</button><button data-v="cal">Calendario</button><button data-v="ind">Mi industria</button></nav></header>
+  <section id="intro" class="view">
+    <div class="wlc" id="wlc"><p class="kk">Navidad 2026</p><h1>¡Tienes un nuevo mensaje de Navidad! 💌</h1><p class="wt">Pero esta vez no es una consulta, una venta ni una conversación pendiente.</p><p class="wt"><b>Es un mensaje para ti.</b></p><p class="wt">Para celebrar tu esfuerzo, tus aprendizajes, las personas que te acompañaron y todas las posibilidades que están por llegar.</p><p class="wt">Preparamos 24 pequeñas sorpresas para hacer de esta Navidad algo especial.</p><button class="btn" id="wgo" type="button">Abrir mi mensaje</button></div>
+    <div class="env" id="env" hidden role="button" tabindex="0" aria-label="Abrir el sobre"><div class="flap"></div><div class="seal">✉</div></div>
+    <p class="hintx" id="hintx" hidden>Tienes una carta. Toca el sobre.</p>
+    <div class="lc" id="lc" hidden>
+      <p class="kk">Navidad 2026</p><h2 id="lh">Una carta para ti</h2><p id="lw"></p>
+      <p class="q">Antes de abrir tu calendario, cuéntanos: ¿en qué sector está tu negocio?</p>
+      <div class="chips" id="chips"></div><div id="prev" hidden></div>
+      <button class="btn" id="enter" disabled>Ver mis 24 razones</button>
+    </div>
+  </section>
+  <div id="cal" class="view" hidden><section class="hero">
+    <small id="kick">Navidad 2026</small>
+    <h1>24 razones<br>para conectar</h1>
+    <p class="claim">Esta Navidad, celebramos todo lo que empieza con un mensaje.</p>
+    <p class="w" id="welcome"></p>
+    <button class="btn" id="go"></button>
+    <div class="prog"><span id="pt"></span><div class="bar"><b id="pb"></b></div></div>
+  </section>
+  <div class="grid" id="grid" role="list"></div>
+  <div class="note">
+    <p>Todas las sorpresas se mantienen abiertas después del 24. No necesitas abrir las 24 para leer la carta final.</p>
+    <label><input type="checkbox" id="consent"> <span>Permito que Mercately use mis respuestas opcionales (encuestas y deseos) para personalizar nuestro contacto. Puedes cambiarlo cuando quieras.</span></label>
+  </div></div>
+<section id="ind" class="view" hidden></section>
+</main>
+<dialog id="edlg" aria-labelledby="et"><div class="snow" id="esnow" aria-hidden="true"></div><div class="wlc ewc"><p class="kk">Navidad 2026</p><div class="fx" id="efx"></div><h1 id="et">Completaste tu viaje de Navidad</h1><p class="wt">Gracias por abrir cada sorpresa con nosotros.</p><p class="wt">Nos vemos el próximo año, con nuevas razones para conectar.</p><p class="wt"><b>¡Feliz Navidad y próspero 2027!</b></p><button class="btn" id="eok" type="button">Cerrar</button></div></dialog>
+<dialog id="sdlg" aria-labelledby="sdt"><div class="dh"></div><div class="dc" id="sdc"></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"></div><button class="x" aria-label="Cerrar" id="cl">×</button><div class="dc" id="dc"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<details class="pv" id="pv" hidden><summary>Vista previa</summary>
+  <p class="fine">Se oculta cuando el enlace de HubSpot trae ?nombre=</p>
+  <label>Nombre<input id="p_nom" value="Ana"></label><label>Empresa<input id="p_emp" value="Casa Luna"></label>
+  <label>Sorpresas disponibles (vacío = por fecha)<input id="p_av" type="number" min="0" max="24" value="24"></label></details>
+
+<script>
+/* ===== Personalización por enlace de HubSpot =====
+   ?aud=cliente|prospecto &nombre= &empresa= &sector=  (opcional: &hoy=YYYY-MM-DD para pruebas)
+   Datos propios del destinatario solo vienen del enlace; nada sensible se guarda en el HTML. */
+const AUD='prospecto';
+const CFG={endpoint:'/api/evento', launch:'2026-12-17'}; // endpoint: URL de tu formulario/función HubSpot (opcional)
+const Q=new URLSearchParams(location.search);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const MAP=[['mascot|pet|veterin','mascotas'],['retail|ecommerce|comercio|tienda','retail'],['bellez|estetic|cosmet','belleza'],['salud|clinic|farma|medic','salud'],['financ|fintech|banc|cooperativ','financiero'],['inmob|real','inmobiliaria'],['educ|univers|colegio','educacion'],['hotel|turism','hoteleria'],['restaur|gastro','gastronomia'],['movil|transporte','movilidad'],['autom|vehic','automotriz'],['seguro','seguros'],['moda|calzado|ropa','moda'],['suplement','suplementos'],['servic','servicios']];
+const secKey=v=>{v=norm(v);for(const [r,k] of MAP)if(new RegExp(r).test(v))return k;return 'otra'};
+const LBL={retail:'Retail y ecommerce',mascotas:'Mascotas',belleza:'Belleza',salud:'Salud',inmobiliaria:'Inmobiliaria',hoteleria:'Hotelería',gastronomia:'Gastronomía',movilidad:'Movilidad',educacion:'Educación',financiero:'Financiero',servicios:'Servicios',automotriz:'Automotriz',seguros:'Seguros',moda:'Moda',suplementos:'Suplementos',otra:'Otro sector'};
+/* Fuente: Mercately MCP y casos públicos (doc "Datos de impacto por sector", 8 dic. 2026). Resultados individuales, no promedios.
+   PENDIENTE antes de enviar: permiso de cada cliente y periodo verificable. Casos con n:NI son datos de uso internos anonimizados: requieren aprobación. Animal’s sin montos (moneda sin confirmar). */
+const NR='Resultado autorreportado por un cliente de Mercately. No es un promedio del sector ni una promesa de resultados.';
+const NI='Datos de uso reales de un cliente de Mercately, anonimizados. No son un promedio del sector ni una promesa de resultados.';
+const CASE={
+ vict:{who:'Vict Pink · distribuidora de belleza',hook:'Cuando puedes atender más, también puedes descubrir nuevas oportunidades.',st:[['20%','más oportunidades calificadas'],['100%','de clientes atendidos en picos de tráfico']]},
+ ani:{who:'Animal’s · retail de mascotas',hook:'Las grandes historias de crecimiento empiezan cuidando cada conversación.',st:[['+107%','en ventas mensuales'],['16% → 74%','ocupación de la agenda de servicios'],['300.000','contactos gestionados']]},
+ osa:{who:'Osa Perezosa · cadena hotelera',hook:'La hospitalidad también empieza antes de llegar.',st:[['−90%','en el tiempo de respuesta']]},
+ mon:{who:'Mongos · restaurante, bar y karaoke',hook:'Las ganas de compartir un buen momento no tienen horario.',st:[['24/7','reservas automatizadas']]},
+ pla:{who:'Plasgo · constructora e inmobiliaria',hook:'Los grandes sueños también empiezan con un mensaje.',st:[['+5%','en ventas al ampliar la atención de prospectos a fines de semana']]},
+ ven:{who:'Ven App México · movilidad',hook:'Hay negocios que no pueden dejar de moverse. Tampoco sus conversaciones.',st:[['+40%','de mejora en respuesta, con Agente IA 24/7']]},
+ cli:{who:'Clínica de salud · cliente de Mercately',n:1,hook:'Detrás de cada cita hay una persona que necesita atención.',st:[['12.287','conversaciones atendidas por el Agente IA'],['2.085','negociaciones gestionadas en 30 días']]},
+ con:{who:'Constructora · cliente de Mercately',n:1,hook:'Los grandes sueños también empiezan con un mensaje.',st:[['13.954','conversaciones atendidas por el Agente IA'],['5.302','negociaciones gestionadas en 30 días']]}};
+const GEN_NAV='No importa qué venda tu negocio. Siempre habrá algo que lo haga especial: las personas con las que conecta.';
+const SEC={
+ retail:{c:['vict'],nav:'Que ninguna oportunidad se quede esperando mientras tu equipo hace posible la magia de esta temporada.',ny:'En 2027, que tus conversaciones no terminen en un carrito abandonado o en un mensaje sin responder.',poll:['¿Cuál sería tu mayor victoria comercial en 2027?','Recuperar carritos','Responder más rápido','Centralizar canales']},
+ belleza:{c:['vict'],nav:'Que cada persona que conecta con tu negocio encuentre una razón más para sentirse especial.',ny:'Atiende nuevas consultas, identifica oportunidades y ofrece experiencias personalizadas sin saturar a tu equipo.'},
+ mascotas:{c:['ani'],nav:'Que nunca nos falten motivos para cuidar a quienes nos regalan amor incondicional.',ny:'Imagina una agenda más organizada y conversaciones que se conviertan en nuevas visitas.'},
+ hoteleria:{c:['osa']},gastronomia:{c:['mon']},movilidad:{c:['ven']},
+ inmobiliaria:{c:['pla','con'],nav:'Algunas conversaciones son el comienzo de un nuevo hogar.',ny:'Tu próxima gran venta podría comenzar un domingo. Que el horario no sea el límite de tus oportunidades.',poll:['¿Qué te ayudaría a aprovechar mejor tus oportunidades?','Atención fuera de horario','Calificación','Seguimiento']},
+ servicios:{nav:'Que esta Navidad puedas dedicar más tiempo a brindar experiencias extraordinarias.',ny:'Imagina un negocio que puede organizar sus consultas, gestionar solicitudes y dar seguimiento desde un mismo lugar.',poll:['¿Qué te devolvería más tiempo para crecer?','Automatizar respuestas','Organizar conversaciones','Reservas']},
+ salud:{c:['cli'],nav:'Que esta temporada nos recuerde que detrás de cada consulta siempre hay una persona.',ny:'Imagina un 2027 con citas más fáciles de gestionar, confirmaciones automatizadas y más tiempo para tus pacientes.',poll:['¿Qué te gustaría mejorar en la atención de tus pacientes?','Agendamiento','Confirmación de citas','Consultas']},
+ educacion:{alt:'Cada gran futuro empieza con alguien que se atreve a preguntar. Sigamos conectando a más personas con nuevas oportunidades de aprendizaje.',nav:'Regalar oportunidades de aprendizaje también es regalar futuro.',ny:'Imagina una nueva temporada de admisiones en la que cada aspirante encuentre respuestas y acompañamiento.',poll:['¿Qué desafío quieres resolver en tu próxima temporada de admisiones?','Calificar aspirantes','Responder consultas','Seguimiento']},
+ automotriz:{alt:'El próximo gran viaje de tus clientes puede comenzar con una conversación.'},
+ seguros:{alt:'Hay conversaciones que significan mucho más que una venta. Significan tranquilidad, confianza y acompañamiento.'},
+ financiero:{alt:'Las decisiones importantes merecen conversaciones claras, oportunas y cercanas.',nav:'Que cada conversación siga construyendo algo invaluable: confianza.',ny:'En 2027, conecta tus consultas, solicitudes y seguimientos con un proceso de atención más organizado.',poll:['¿Qué proceso te gustaría simplificar?','Atención inicial','Solicitudes','Seguimiento']},
+ moda:{alt:'Cada cliente tiene una historia, un estilo y una necesidad diferente. Conectar es aprender a escucharla.'},
+ suplementos:{alt:'Cada persona tiene objetivos distintos. Una atención personalizada también forma parte de su experiencia.'},
+ otra:{alt:GEN_NAV}};
+const MIX=['vict','osa','pla'];
+const specific=k=>!!(SEC[k]&&SEC[k].c);
+const casesOf=k=>(specific(k)?SEC[k].c:MIX).map(x=>CASE[x]);
+const statsHtml=l=>`<div class="stats">${l.flatMap(c=>c.st).map((x,i)=>`<div class="stat" style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="fine">${l.map(c=>esc(c.who)).join(' · ')}. ${l.some(c=>c.n)?NI:NR}</p>`;
+
+/* ===== Calendario: [concepto, clientes, prospectos] (Memoria estratégica, banco de copys) ===== */
+const D=[
+['Todo empieza con un hola','Gracias por cada conversación que decidiste transformar en una oportunidad.','Nunca subestimes un hola. Podría ser el comienzo de tu próxima gran venta.'],
+['Los protagonistas','La tecnología conecta. Las personas hacen que esa conexión tenga sentido. Hoy celebramos a tu equipo.','Detrás de un negocio extraordinario siempre hay personas que hacen la diferencia.'],
+['El tiempo es un regalo','Que la tecnología te devuelva más tiempo para lo que realmente importa.','Imagina cuánto podría crecer tu negocio si tu equipo tuviera más tiempo para vender.'],
+['Tu industria','Descubre una historia de impacto de una empresa de tu sector.','Descubre una oportunidad que puede transformar la atención en tu industria.'],
+['Pequeñas grandes victorias','Cada consulta resuelta también merece celebrarse.','No todos los grandes logros hacen ruido. Algunos empiezan con una respuesta a tiempo.'],
+['Reconoce a alguien','¿Quién fue esa persona de tu equipo que hizo la diferencia este año?','Piensa en alguien que hizo posible el crecimiento de tu negocio. Esta es una buena ocasión para agradecérselo.'],
+['Conectar mejor','Gracias por apostar por conversaciones más cercanas con tus clientes.','Tus clientes quieren sentirse escuchados, no simplemente atendidos.'],
+['Un dato sorprendente','Conoce lo que otra empresa de tu sector ha conseguido con Mercately.','Descubre cómo las conversaciones pueden convertirse en resultados reales.'],
+['Innovar es atreverse','Gracias por atreverte a hacer las cosas de una manera diferente.','Innovar también significa cuestionar la forma en la que siempre hemos hecho las cosas.'],
+['El poder de escuchar','Cada mensaje que recibes es una oportunidad para conocer mejor a tus clientes.','A veces, la mejor estrategia comercial empieza por aprender a escuchar.'],
+['Tu gran desafío','¿Qué te gustaría mejorar en tu negocio durante 2027?','¿Qué está limitando hoy el crecimiento de tus conversaciones comerciales?'],
+['Regálate una pausa','Respira. Mira todo lo que has construido y celebra el camino recorrido.','Incluso quienes trabajan por grandes sueños merecen un momento para descansar.'],
+['Más allá de los números','Detrás de cada oportunidad hay una historia. Gracias por permitirnos acompañar la tuya.','No se trata solo de vender más, sino de construir relaciones que perduren.'],
+['La magia del seguimiento','Una conversación no termina necesariamente con la primera respuesta.','Esa oportunidad que esperas podría estar en una conversación pendiente.'],
+['El futuro de la atención','Sigamos haciendo que la inteligencia artificial esté al servicio de las personas.','¿Y si tu próxima gran contratación fuera una inteligencia artificial que acompaña a tu equipo?'],
+['Una historia que inspira','Hoy celebramos a las empresas que están transformando su manera de conectar.','Los grandes cambios empiezan cuando alguien decide dar el primer paso.'],
+['El trabajo en equipo','Ningún resultado extraordinario se consigue completamente solo. Gracias por crecer con nosotros.','Que en 2027 tu equipo encuentre mejores herramientas para alcanzar sus metas.'],
+['Tu superpoder','¿Qué superpoder te gustaría darle a tu equipo el próximo año?','Si pudieras transformar una sola parte de tu proceso comercial, ¿cuál sería?'],
+['Siempre hay una oportunidad','Sigamos construyendo experiencias que conviertan conversaciones en nuevas posibilidades.','Tu próxima oportunidad podría llegar cuando menos la esperas. ¿Estás preparado para atenderla?'],
+['Un deseo compartido','Deseamos que cada conversación te acerque un poco más a tus metas.','Deseamos que 2027 esté lleno de oportunidades que se conviertan en grandes historias.'],
+['Lo que aprendimos','Crecer también significa aprender. ¿Cuál fue tu gran aprendizaje de 2026?','¿Qué aprendizaje de este año te gustaría llevar contigo al próximo?'],
+['Una promesa para 2027','Queremos seguir acompañándote, escuchándote y construyendo mejores experiencias contigo.','Queremos ser parte de las conversaciones que transformarán el futuro de tu negocio.'],
+['Gracias por estar aquí','Mercately también es la historia de quienes confían en nosotros. Gracias por ser parte de ella.','Gracias por permitirnos compartir contigo nuevas maneras de imaginar el crecimiento.'],
+['Feliz Navidad','Gracias por construir este camino con nosotros. Que esta Navidad nos recuerde que lo más importante siempre serán las personas.','Que nunca te falten motivos para conectar, personas con quienes crecer y sueños por cumplir.']];
+const WEL={cliente:['Este regalo es para ti, [Nombre]. Porque detrás de cada mensaje, cada oportunidad y cada cliente atendido, hay un equipo que hace posible lo extraordinario. Hoy queremos celebrar todo lo que construimos juntos. Abre cada sorpresa y descubre nuestras 24 razones para conectar.','Abrir mi primera sorpresa'],
+prospecto:['Las grandes oportunidades empiezan con pequeñas conversaciones. Esta Navidad queremos regalarte un espacio para celebrar lo aprendido, descubrir nuevas posibilidades e imaginar el futuro de tu negocio. Tienes 24 sorpresas por descubrir. ¿Empezamos?','Descubrir mi regalo']};
+const RECO=[['Quien siempre encuentra soluciones','Gracias por encontrar un camino incluso cuando parecía que no había ninguno.'],['Quien nunca deja de ayudar','Trabajar contigo hace que los días difíciles sean un poquito más fáciles.'],['Quien nos inspira a crecer','Gracias por recordarnos que siempre podemos llegar un poco más lejos.'],['Quien hace posible lo imposible','Este año no habría sido el mismo sin ti.']];
+const POWER=[['Velocidad','Tu superpoder es estar presente en el momento indicado. Que ninguna gran oportunidad tenga que esperar.'],['Inteligencia','Tu superpoder es trabajar de manera más inteligente, liberando tiempo para las grandes decisiones.'],['Conexión','Tu superpoder es construir relaciones que empiezan con un mensaje y van mucho más allá.'],['Crecimiento','Tu superpoder es encontrar nuevas posibilidades donde otros solo ven conversaciones.'],['Organización','Tu superpoder es poner cada conversación, cada oportunidad y cada meta en su lugar.']];
+const P11={cliente:['Ya hemos recorrido parte del camino juntos. Ahora queremos saber hacia dónde vamos.','Vender más','Aprovechar mejor la IA','Mejorar la experiencia del cliente','Automatizar procesos','Potenciar a mi equipo'],prospecto:['Si pudieras resolver un desafío de tu negocio antes de empezar 2027, ¿cuál elegirías?','Aumentar mis ventas','Automatizar mi atención','Organizar mis conversaciones','Dar seguimiento a mis prospectos','Atender más clientes con mi equipo actual']};
+const LETTER={cliente:['Gracias por ser parte de nuestra historia.',['Este año nos recordó que la tecnología puede hacer muchas cosas extraordinarias, pero que son las personas quienes les dan sentido.','Gracias por cada reto que nos invitaste a resolver, por cada oportunidad que nos permitiste acompañar y por confiar en nosotros para seguir creciendo.','Que esta Navidad esté llena de momentos que no necesiten notificaciones, conversaciones que no tengan prisa y personas que nos recuerden lo importante.','Nos alegra formar parte de tu historia.']],
+prospecto:['Que nunca nos falten razones para conectar.',['Cada gran historia tiene un comienzo. Una idea, una decisión, una oportunidad o una conversación que cambia las cosas.','Deseamos que esta Navidad te permita celebrar todo lo que has construido y renovar la ilusión por lo que todavía está por venir.','Que 2027 esté lleno de nuevas posibilidades, grandes aprendizajes y personas con quienes compartirlos.','Quizás nuestra próxima gran historia empiece juntos.']]};
+
+/* ===== Estado ===== */
+const S={aud:AUD,nombre:Q.get('nombre')||'',empresa:Q.get('empresa')||'',sec:secKey(Q.get('sector')||''),av:null};
+const PREVIEW=Q.has('preview');const RID=/^\d{1,9}$/.test(Q.get('r')||'')?Q.get('r'):'';
+const key=()=>'mrc_nav26_'+S.aud;
+let opened=new Set();
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fill=t=>t.replace(/, ?\[Nombre\]/g,S.nombre?', '+esc(S.nombre):'').replace(/\[Empresa\]/g,esc(S.empresa||'tu negocio'));
+const consent=()=>$('#consent').checked;
+function track(e,d,priv){ // clics y aperturas: solo vía seguimiento de HubSpot; respuestas: solo con autorización
+  if(priv&&!consent())return;
+  try{(window._hsq=window._hsq||[]).push(['trackCustomBehavioralEvent',{name:e,properties:Object.assign({aud:S.aud,sector:S.sec},d||{})}])}catch(x){}
+  if(priv&&CFG.endpoint)try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({e,aud:S.aud,sector:S.sec,r:RID,d}))}catch(x){}
+}
+function avail(){
+  if(S.av!==null&&!isNaN(S.av))return S.av;
+  const t=new Date((Q.get('hoy')||new Date().toISOString().slice(0,10))+'T12:00:00'),l=new Date(CFG.launch+'T12:00:00');
+  const df=Math.floor((t-l)/864e5);return df<0?0:Math.min(24,17+df);
+}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)};
+
+/* ===== Render ===== */
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function render(){
+  opened=new Set(JSON.parse(ls.get(key())||'[]'));
+  $('#kick').textContent='Navidad 2026 · '+(LBL[S.sec]||'');$('#welcome').innerHTML=`Un calendario pensado para ${esc(LBL[S.sec]||'tu negocio')}${S.nombre?', '+esc(S.nombre):''}. Cada sorpresa trae una razón para conectar y un dato de tu industria.`;$('#go').textContent=WEL[S.aud][1];
+  const a=avail();
+  $('#grid').innerHTML=D.map((d,i)=>{const n=i+1,lock=n>a;
+    return `<button class="door ${lock?'lock':''} ${opened.has(n)?'done':''}" role="listitem" data-n="${n}" aria-label="Sorpresa ${n}${lock?' (aún bloqueada)':''}${opened.has(n)?' (abierta)':''}"><span>${n}</span>${lock?LOCK:''}</button>`}).join('');
+  const c=[...opened].filter(n=>n<=24).length;
+  $('#pt').textContent=`Has descubierto ${c} de 24`;$('#pb').style.width=(c/24*100)+'%';
+}
+function countUp(root,force){
+ root.querySelectorAll('.stat b').forEach(el=>{
+  if(el.dataset.c&&!force)return;
+  const txt=el.dataset.t||el.textContent;el.dataset.t=txt;el.dataset.c=1;
+  const parts=txt.split(/(\d{1,3}(?:\.\d{3})+|\d+)/);
+  const nums=parts.map((p,i)=>i%2?{v:+p.replace(/\./g,''),th:/\./.test(p)}:null);
+  if(!nums.some(Boolean))return;
+  el.setAttribute('aria-label',txt);
+  const fm=(x,th)=>{const s=String(Math.round(x));return th?s.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):s};
+  const draw=k=>{el.textContent=parts.map((p,i)=>nums[i]?fm(nums[i].v*k,nums[i].th):p).join('')};
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){draw(1);return}
+  draw(0);const t0=performance.now(),D=1200;
+  const step=now=>{const k=Math.min(1,(now-t0)/D);draw(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(step);else el.textContent=txt};
+  requestAnimationFrame(step)})}
+const nextBtn=n=>{const a=avail();return n<24?(n+1<=a?`<button class="btn nx" data-act="next" data-n="${n}" type="button">Ir a mi siguiente sorpresa →</button>`:`<button class="btn nx" data-act="back" type="button">Volver al calendario</button>`):`<button class="btn nx" data-act="back" type="button">Finalizar mi viaje</button>`};
+function openDoor(n){
+  const a=avail();
+  if(n>a){toast(`Esta sorpresa se abre el ${n} de diciembre.`);return}
+  opened.add(n);ls.set(key(),JSON.stringify([...opened]));track('navidad_casilla',{casilla:n});
+  S.cur=n;$('#dc').innerHTML=body(n)+nextBtn(n);if(!$('#dlg').open)$('#dlg').showModal();$('#dc').scrollTop=0;countUp($('#dc'));render();
+}
+const sec=()=>SEC[S.sec]||SEC.otra;
+function pollBlock(id,q,opts,thanks){return `<p class="t">${q}</p><div class="opts" data-poll="${id}">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${o}</button>`).join('')}</div><div class="res" hidden data-res="${id}">${thanks}</div>`}
+const FX=[
+ '<svg viewBox="0 0 96 64" aria-hidden="true"><g fill="#FEDB4B"><path class="st" d="M20 8l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path class="st" style="animation-delay:.5s" d="M60 20l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="st" style="animation-delay:1s" d="M82 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g></svg>',
+ '<svg viewBox="0 0 96 64" aria-hidden="true"><path d="M12 8h72a8 8 0 018 8v24a8 8 0 01-8 8H40l-14 12V48H12a8 8 0 01-8-8V16a8 8 0 018-8z" fill="#43B4ED"/><g fill="#fff"><circle class="dt" cx="32" cy="28" r="5"/><circle class="dt" style="animation-delay:.2s" cx="48" cy="28" r="5"/><circle class="dt" style="animation-delay:.4s" cx="64" cy="28" r="5"/></g></svg>',
+ '<svg viewBox="0 0 96 64" aria-hidden="true"><g class="gf"><rect x="28" y="28" width="40" height="30" rx="4" fill="#43B4ED"/><rect x="24" y="20" width="48" height="12" rx="4" fill="#198FCC"/><rect x="45" y="20" width="6" height="38" fill="#FEDB4B"/><path d="M48 20c-8-14-22-6-12 0zM48 20c8-14 22-6 12 0z" fill="none" stroke="#FEDB4B" stroke-width="3"/></g></svg>',
+ '<svg viewBox="0 0 96 64" aria-hidden="true"><g class="sn" stroke="#43B4ED" stroke-width="4" stroke-linecap="round" transform="translate(48 32)"><path d="M0-26v52M-22-13l44 26M-22 13l44-26"/></g></svg>'];
+const PLAIN=n=>![4,6,8,11,16,18,23,24].includes(n);
+function body(n){
+  const d=D[n-1],aud=S.aud,s=sec(),cs=casesOf(S.sec),sp=specific(S.sec);
+  const pl=PLAIN(n);let h=`<p class="k">Sorpresa ${n}</p>${pl?`<div class="fx">${FX[n%4]}</div>`:''}<h2 id="dt">${d[0]}</h2><p class="t${pl?' fu':''}">${fill(d[aud==='cliente'?1:2])}</p>`;
+  if(n===4){
+    if(aud==='cliente')h+=`<div class="card">${esc(sp?cs[0].hook:(s.alt||GEN_NAV))}</div>`+statsHtml([cs[0]]);
+    else{h+=`<div class="card">${esc(s.nav||GEN_NAV)}</div>`;if(s.poll)h+=pollBlock('sec',s.poll[0],s.poll.slice(1),'Gracias por contarnos. Tu respuesta ya forma parte de nuestro 2027.')}
+  }
+  if(n===8)h+=statsHtml(cs);
+  if(n===16)h+=aud==='cliente'?(s.alt?`<div class="card">${esc(s.alt)}</div>`:''):`<div class="card">${esc(s.ny||SEC.otra.ny||GEN_NAV)}</div>`;
+  if(n===6)h+=`<p class="fine">Escribe un nombre y elige un mensaje. No guardamos el nombre de tu compañero.</p><input type="text" id="rn" maxlength="40" placeholder="¿A quién quieres agradecerle?" aria-label="Nombre de la persona"><div class="opts" id="ro">${RECO.map((r,i)=>`<button class="opt ${i?'':'sel'}" data-i="${i}"><b>${r[0]}</b><br>${r[1]}</button>`).join('')}</div><div class="row"><button class="btn" data-act="share6">Compartir mi agradecimiento</button><button class="btn ghost" data-act="copy6" style="color:var(--navy);border-color:var(--navy)">Copiar texto</button></div>`;
+  if(n===11){const p=P11[aud];h+=pollBlock('p11',p[0],p.slice(1),'¡Un nuevo año, una nueva meta! Gracias por compartir con nosotros lo que quieres alcanzar.')}
+  if(n===18)h+=`<div class="opts" data-poll="pw">${POWER.map((p,i)=>`<button class="opt" data-v="${p[0]}" data-i="${i}">${p[0]}</button>`).join('')}</div><div class="res" hidden id="pwres"></div><button class="btn" data-act="sharepw" hidden id="pwbtn">Compartir mi superpoder</button>`;
+  if(n===23)h+=`<svg class="tree" id="tree" viewBox="0 0 200 240" role="img" aria-label="Árbol de las grandes conversaciones"><polygon points="100,16 160,96 40,96" fill="#198FCC"/><polygon points="100,64 176,152 24,152" fill="#0E7BBB"/><polygon points="100,112 192,208 8,208" fill="#124568"/><rect x="92" y="208" width="16" height="24" fill="#85CDF4"/><polygon points="100,0 104,10 114,10 106,16 109,26 100,20 91,26 94,16 86,10 96,10" fill="#FEDB4B"/><g id="orn"></g></svg><p class="t">Si pudieras dejar un deseo para todas las personas que están construyendo sus negocios, ¿cuál sería? Escribe tu deseo y ayúdanos a construir el árbol de las grandes conversaciones.</p><textarea id="wish" maxlength="140" rows="2" placeholder="Tu deseo"></textarea><div class="opts" id="wl">${['Que cada conversación te acerque a tus metas.','Que nunca te falten personas con quienes crecer.','Que 2027 llegue lleno de oportunidades.'].map(w=>`<button class="opt" data-w="${w}">${w}</button>`).join('')}</div><label class="fine" style="display:flex;gap:8px"><input type="checkbox" id="pubw"> Autorizo que mi deseo se publique de forma anónima, con moderación previa.</label><button class="btn" data-act="wish" style="margin-top:16px">Colgar mi deseo</button><div class="res" hidden id="wres">Tu deseo ya forma parte de algo más grande. Gracias por ayudarnos a construir una comunidad que crece junta.</div>`;
+  if(n===24){const L=LETTER[aud];h+=`<div class="letter"><h3>${L[0]}</h3>${L[1].map(p=>`<p>${p}</p>`).join('')}<p><b>¡Feliz Navidad!</b><br>Con cariño, el equipo de Mercately.</p></div>`}
+  return h;
+}
+function stage(n,inner,title){$('#dc').innerHTML=`<p class="k">Sorpresa ${n}</p><div class="sent"><div class="ok" aria-hidden="true">✓</div><h2 id="dt">${title||'¡Enviado!'}</h2>${inner}</div>`+nextBtn(n);$('#dc').scrollTop=0}
+function shareText(t){const u=location.href.split('?')[0];return t+'\n\nCon cariño, desde el calendario de Navidad de Mercately: '+u}
+/* ===== Eventos ===== */
+document.addEventListener('click',e=>{
+  const dr=e.target.closest('.door');if(dr)return openDoor(+dr.dataset.n);
+  if(e.target.id==='go'){const a=avail(),f=[...Array(a).keys()].map(i=>i+1).find(n=>!opened.has(n))||1;return a?openDoor(f):toast('Tu calendario se abre el 17 de diciembre.')}
+  if(e.target.id==='cl')return $('#dlg').close();
+  const o=e.target.closest('.opt');
+  if(o){
+    if(o.closest('#ro')){document.querySelectorAll('#ro .opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');return}
+    if(o.closest('#wl')){$('#wish').value=o.dataset.w;return}
+    const g=o.closest('[data-poll]');if(!g)return;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o));
+    if(g.dataset.poll==='pw'){const p=POWER[+o.dataset.i];track('navidad_superpoder',{r:p[0]},1);stage(S.cur,`<div class="res"><b>${p[0]}.</b> ${p[1]}</div><button class="btn" data-act="sharepw" data-t="${p[1]}" style="margin-top:8px">Compartir mi superpoder</button>`,'¡Tu superpoder está listo!')}
+    else{const th=$(`[data-res="${g.dataset.poll}"]`).innerHTML;track('navidad_poll_'+g.dataset.poll,{r:o.dataset.v},1);stage(S.cur,`<div class="res">${th}</div>`,'¡Respuesta enviada!')}
+    return}
+  const a=e.target.dataset.act;if(!a)return;
+  if(a==='next')return openDoor(+e.target.dataset.n+1);
+  if(a==='back'){if(S.cur===24){$('#esnow').innerHTML=document.querySelector('.snow').innerHTML;return $('#edlg').showModal()}return $('#dlg').close()}
+  if(a==='share6'||a==='copy6'){
+    const nm=($('#rn').value||'').trim(),m=RECO[+(document.querySelector('#ro .sel')||{dataset:{i:0}}).dataset.i][1];
+    const t=shareText((nm?'Para '+nm+': ':'')+m);track('navidad_compartir',{tipo:'reconocimiento'});
+    if(a==='copy6'){navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Texto copiado'),()=>toast('No se pudo copiar'));}
+    else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');return}
+  if(a==='sharepw'){track('navidad_compartir',{tipo:'superpoder'});window.open('https://wa.me/?text='+encodeURIComponent(shareText(e.target.dataset.t)),'_blank','noopener');return}
+  if(a==='wish'){
+    const w=($('#wish').value||'').trim();if(!w)return toast('Escribe o elige un deseo');
+    const g=$('#orn'),x=60+Math.random()*80,y=110+Math.random()*80;
+    g.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="5" fill="#FEDB4B"><title>Tu deseo</title></circle>`);
+    const tr=$('#tree').outerHTML,wm=$('#wres').innerHTML;
+    if($('#pubw').checked)track('navidad_deseo',{deseo:w,moderar:true},1);stage(S.cur,tr+`<div class="res">${wm}</div>`,'¡Deseo enviado!');}
+});
+$('#consent').checked=ls.get('mrc_consent')==='1';
+$('#consent').addEventListener('change',e=>ls.set('mrc_consent',e.target.checked?'1':'0'));
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('#dlg').addEventListener('close',()=>{if(S.cur===24){S.cur=0;$('#esnow').innerHTML=document.querySelector('.snow').innerHTML;$('#edlg').showModal()}else S.cur=0});
+$('#efx').innerHTML=FX[0];
+$('#edlg').addEventListener('click',e=>{if(e.target.id==='eok'||e.target===e.currentTarget){e.currentTarget.close();S.cur=0;if($('#dlg').open)$('#dlg').close()}});
+$('#sdlg').addEventListener('click',e=>{if(e.target.id==='sok'){e.currentTarget.close();go('cal')}else if(e.target===e.currentTarget){e.currentTarget.close();$('#enter').focus()}});
+/* Vista previa */
+function setSec(k,pop){S.sec=k;ls.set('mrc_sec',k);document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));
+ const cs=casesOf(k),sp=specific(k),sc=SEC[k]||{};
+ const ph=`<p class="k">Tu industria</p><h2 id="sdt">${esc(LBL[k])}</h2><p class="t">${esc(sp?cs[0].hook:(sc.alt||GEN_NAV))}</p>`+(sp?`<div class="stats">${cs[0].st.slice(0,2).map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="fine">${esc(cs[0].who)}. ${cs[0].n?NI:NR}</p>`:'');
+ $('#enter').disabled=false;renderInd();render();
+ if(pop){$('#sdc').innerHTML=ph+'<button class="btn" id="sok" type="button">Ver mis 24 razones</button>';$('#sdlg').showModal();countUp($('#sdc'));$('#enter').classList.remove('ready');void $('#enter').offsetWidth;$('#enter').classList.add('ready')}}
+function renderInd(){
+ const k=S.sec,sc=SEC[k]||{},cs=casesOf(k),sp=specific(k);
+ $('#ind').innerHTML=k?`<div class="lc ind" style="margin:0 auto"><p class="kk">Mi industria</p><h2>${esc(LBL[k])}</h2><p>${esc(sp?cs[0].hook:(sc.alt||GEN_NAV))}</p>${statsHtml(cs)}${S.aud==='cliente'?(sc.alt?`<div class="card">${esc(sc.alt)}</div>`:''):`<div class="card">${esc(sc.ny||GEN_NAV)}</div>`}<div class="row"><button class="btn" data-v="cal">Ir a mi calendario</button><button class="btn ghost" data-v="intro" style="color:var(--navy);border-color:var(--navy)">Cambiar de sector</button></div></div>`:`<div class="lc" style="margin:0 auto"><p>Elige primero tu sector en tu carta.</p><button class="btn" data-v="intro">Ir a mi carta</button></div>`}
+function go(v){
+ if(v!=='intro'&&!S.sec){toast('Elige primero tu sector');v='intro'}
+ ['intro','cal','ind'].forEach(x=>{$('#'+x).hidden=x!==v});if(v==='ind')countUp($('#ind'),1);
+ if(v==='intro'&&$('#env').hidden&&$('#wlc').hidden)$('#lc').hidden=false;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+ if(v==='cal')track('navidad_sector',{sector:S.sec});
+ render();renderInd();try{window.scrollTo({top:0})}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+function buildIntro(){
+ $('#lh').innerHTML=S.aud==='cliente'?'Una carta para ti'+(S.nombre?', '+esc(S.nombre):''):'Una carta para quien está construyendo algo grande';
+ $('#lw').innerHTML=fill(WEL[S.aud][0]);
+ $('#chips').innerHTML=Object.keys(LBL).map(k=>`<button class="chip" data-k="${k}">${LBL[k]}</button>`).join('');
+ const pre=Q.get('sector')?secKey(Q.get('sector')):(ls.get('mrc_sec')||'');if(pre&&LBL[pre])setSec(pre);
+ $('#wgo').addEventListener('click',()=>{const w=$('#wlc');w.classList.add('out');setTimeout(()=>{w.hidden=true;const e=$('#env'),h=$('#hintx');e.hidden=false;h.hidden=false;e.style.animation='rise .8s both, bob 3s ease-in-out .8s infinite';h.style.animation='rise .8s .2s both';e.focus()},500)});
+ const open=()=>{$('#env').classList.add('open');setTimeout(()=>{$('#env').hidden=true;$('#hintx').hidden=true;$('#lc').hidden=false},650)};
+ $('#env').addEventListener('click',open);$('#env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
+ $('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)setSec(c.dataset.k,true)});
+ $('#enter').addEventListener('click',()=>{if(!S.sec)return;go('cal')});
+}
+if(PREVIEW){$('#pv').hidden=false;const up=()=>{S.nombre=$('#p_nom').value;S.empresa=$('#p_emp').value;const v=$('#p_av').value;S.av=v===''?null:+v;if(!$('#cal').hidden)render();$('#lh').innerHTML=S.aud==='cliente'?'Una carta para ti'+(S.nombre?', '+esc(S.nombre):''):$('#lh').innerHTML;$('#lw').innerHTML=fill(WEL[S.aud][0])};['p_nom','p_emp','p_av'].forEach(i=>$('#'+i).addEventListener('input',up));S.av=24;S.nombre='Ana';S.empresa='Casa Luna'}
+render();buildIntro();
+if(RID&&!PREVIEW)fetch('/api/perfil?r='+RID).then(r=>r.ok?r.json():{}).then(p=>{if(p&&p.empresa){S.empresa=p.empresa;$('#lw').innerHTML=fill(WEL[S.aud][0]);if(!$('#cal').hidden)render()}}).catch(()=>{});
+/* Nieve */
+$('.snow').innerHTML=Array.from({length:32},()=>`<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*14}s;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px"></i>`).join('');
+</script>
+</body>
+</html>
