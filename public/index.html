@@ -418,7 +418,7 @@ function go(v){
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
  if(v==='cal')track('navidad_sector',{sector:S.sec});
  render();renderInd();try{window.scrollTo({top:0})}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&['intro','cal','ind'].includes(b.dataset.v))go(b.dataset.v)});
 function buildIntro(){
  $('#lh').innerHTML=S.aud==='cliente'?'Una carta para ti'+(S.nombre?', '+esc(S.nombre):''):'Una carta para quien está construyendo algo grande';
  $('#lw').innerHTML=fill(WEL[S.aud][0]);
