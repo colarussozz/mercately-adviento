@@ -18,3 +18,9 @@
 - Identificador = solo `retailer_id` (decisión de producto). Los IDs son numéricos y consecutivos: cualquiera que cambie el número verá el nombre de otra empresa. `/api/perfil` devuelve únicamente `empresa`.
 - IDs inválidos o repetidos (0, 2618E, duplicados) muestran la versión genérica.
 - Los deseos se guardan con `aprobado=false`; publica solo los que revises.
+
+## Rewind 2026 (`/rewind/?r=<retailer_id>`)
+
+- `public/rewind/index.html` lee `empresa`, `fecha_alta` y `agentes` de `retailers` vía `GET /api/rewind?r=…`.
+- Las historias de conversaciones, Agente IA, oportunidades, ritmo mensual y canales solo aparecen si esos datos llegan por la URL (`&conv= &ia= &opp= &m= &can=`); hoy no están en Supabase.
+- `?preview` abre el panel para probar con datos de ejemplo.
