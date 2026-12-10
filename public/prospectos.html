@@ -155,7 +155,7 @@ input[type=text],textarea{width:100%;border:1.5px solid #B2BEC7;border-radius:16
    ?aud=cliente|prospecto &nombre= &empresa= &sector=  (opcional: &hoy=YYYY-MM-DD para pruebas)
    Datos propios del destinatario solo vienen del enlace; nada sensible se guarda en el HTML. */
 const AUD='prospecto';
-const CFG={endpoint:'/api/evento', launch:'2026-12-17'}; // endpoint: URL de tu formulario/función HubSpot (opcional)
+const CFG={endpoint:'/api/evento'}; // endpoint: URL de tu formulario/función HubSpot (opcional)
 const Q=new URLSearchParams(location.search);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -237,7 +237,7 @@ const PREVIEW=Q.has('preview');const RID=/^\d{1,9}$/.test(Q.get('r')||'')?Q.get(
 const key=()=>'mrc_nav26_'+S.aud;
 let opened=new Set();
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const fill=t=>t.replace(/, ?\[Nombre\]/g,S.nombre?', '+esc(S.nombre):'').replace(/\[Empresa\]/g,esc(S.empresa||'tu negocio'));
+const fill=t=>t.replace(/, ?\[Nombre\](\.?)/g,(m,p)=>{const n=S.nombre||S.empresa;return n?', '+esc(n)+(n.endsWith('.')?'':p):p}).replace(/\[Empresa\]/g,esc(S.empresa||'tu negocio'));
 const consent=()=>$('#consent').checked;
 function track(e,d,priv){ // clics y aperturas: solo vía seguimiento de HubSpot; respuestas: solo con autorización
   if(priv&&!consent())return;
@@ -246,8 +246,7 @@ function track(e,d,priv){ // clics y aperturas: solo vía seguimiento de HubSpot
 }
 function avail(){
   if(S.av!==null&&!isNaN(S.av))return S.av;
-  const t=new Date((Q.get('hoy')||new Date().toISOString().slice(0,10))+'T12:00:00'),l=new Date(CFG.launch+'T12:00:00');
-  const df=Math.floor((t-l)/864e5);return df<0?0:Math.min(24,17+df);
+  return 24; // todas las sorpresas abiertas desde el inicio
 }
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)};
 

@@ -18,4 +18,3 @@
 - Identificador = solo `retailer_id` (decisión de producto). Los IDs son numéricos y consecutivos: cualquiera que cambie el número verá el nombre de otra empresa. `/api/perfil` devuelve únicamente `empresa`.
 - IDs inválidos o repetidos (0, 2618E, duplicados) muestran la versión genérica.
 - Los deseos se guardan con `aprobado=false`; publica solo los que revises.
-- El calendario se abre el 17 de diciembre (CFG.launch en el HTML).
