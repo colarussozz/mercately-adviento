@@ -143,9 +143,9 @@ input[type=text],textarea{width:100%;border:1.5px solid #B2BEC7;border-radius:16
   <header class="app">
     <nav class="tabs" id="tabs" aria-label="Secciones"><button data-v="intro" aria-current="true">Mi carta</button><button data-v="cal">Calendario</button><button data-v="ind">Mi industria</button></nav></header>
   <section id="intro" class="view">
-    <div class="wlc" id="wlc"><p class="kk">Navidad 2026</p><h1>¡Tienes un nuevo mensaje de Navidad! 💌</h1><p class="wt">Pero esta vez no es una consulta, una venta ni una conversación pendiente.</p><p class="wt"><b>Es un mensaje para ti.</b></p><p class="wt">Para celebrar tu esfuerzo, tus aprendizajes, las personas que te acompañaron y todas las posibilidades que están por llegar.</p><p class="wt">Preparamos 24 pequeñas sorpresas para hacer de esta Navidad algo especial.</p><button class="btn" id="wgo" type="button">Abrir mi mensaje</button></div>
-    <div class="env" id="env" hidden role="button" tabindex="0" aria-label="Abrir el sobre"><div class="flap"></div><div class="seal">✉</div></div>
-    <p class="hintx" id="hintx" hidden>Tienes una carta. Toca el sobre.</p>
+    <div class="wlc" id="wlc" hidden><p class="kk">Navidad 2026</p><h1>¡Tienes un nuevo mensaje de Navidad! 💌</h1><p class="wt">Pero esta vez no es una consulta, una venta ni una conversación pendiente.</p><p class="wt"><b>Es un mensaje para ti.</b></p><p class="wt">Para celebrar tu esfuerzo, tus aprendizajes, las personas que te acompañaron y todas las posibilidades que están por llegar.</p><p class="wt">Preparamos 24 pequeñas sorpresas para hacer de esta Navidad algo especial.</p><button class="btn" id="wgo" type="button">Abrir mi mensaje</button></div>
+    <div class="env" id="env" style="animation:rise .8s both, bob 3s ease-in-out .8s infinite" role="button" tabindex="0" aria-label="Abrir el sobre"><div class="flap"></div><div class="seal">✉</div></div>
+    <p class="hintx" id="hintx" style="animation:rise .8s .2s both">Tienes una carta. Toca el sobre.</p>
     <div class="lc" id="lc" hidden>
       <p class="kk">Navidad 2026</p><h2 id="lh">Una carta para ti</h2><p id="lw"></p>
       <p class="q">Antes de abrir tu calendario, cuéntanos: ¿en qué sector está tu negocio?</p>
