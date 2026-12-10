@@ -42,6 +42,7 @@ dialog{margin:auto;border:0;border-radius:24px;max-width:560px;width:calc(100% -
 dialog::backdrop{background:rgba(12,44,69,.8)}
 .dh{height:24px;background:repeating-linear-gradient(90deg,var(--b400) 0 16px,#fff 16px 32px)}
 .dc{padding:24px 32px 32px;max-height:80vh;overflow:auto}
+.more{position:absolute;left:0;right:0;bottom:0;height:88px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;background:linear-gradient(rgba(248,250,252,0),var(--g50) 70%);border:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;border-radius:0 0 24px 24px}.more span{background:var(--navy);color:#fff;font:600 13px Poppins,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(12,44,69,.3);animation:mb 1.4s ease-in-out infinite}@keyframes mb{50%{transform:translateY(4px)}}#dlg.hasmore .more{opacity:1;pointer-events:auto}
 .dc .k{color:var(--b600);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase}
 .dc h2{font-size:24px;margin:8px 0;color:var(--navy)}.dc p.t{font-size:16px;margin-bottom:16px}
 .x{position:absolute;right:16px;top:32px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--navy)}
@@ -135,7 +136,7 @@ input[type=text],textarea{width:100%;border:1.5px solid #B2BEC7;border-radius:16
       <g transform="translate(1.755,0.034)"><path d="M 0 8.914 C 0 11.116 1.785 12.901 3.986 12.901 C 5.781 12.901 7.3 11.713 7.799 10.082 L 7.873 9.806 L 9.97 1.937 L 9.982 1.895 C 10.012 1.775 10.028 1.651 10.028 1.52 C 10.028 0.695 9.373 0.024 8.554 0 L 5.028 0 C 4.028 0 3.169 0.595 2.782 1.45 L 2.732 1.577 L 0.317 7.364 L 0.298 7.408 C 0.108 7.873 0.004 8.381 0.004 8.914 L 0 8.914 Z" fill="currentColor" fill-rule="nonzero" /></g>
     </g>
     </svg></a>
-  <nav class="snav" aria-label="Mercately"><a href="https://eventos.mercately.com/es/productos/integraciones/" target="_blank" rel="noopener">Integraciones</a><a href="https://eventos.mercately.com/es/precios/" target="_blank" rel="noopener">Precios</a><a href="https://blog.mercately.com/es/" target="_blank" rel="noopener">Blog</a></nav>
+  <nav class="snav" aria-label="Mercately"><a href="https://blog.mercately.com/es/" target="_blank" rel="noopener">Blog</a></nav>
   <div class="sact"><a class="slog" href="https://app.mercately.com" target="_blank" rel="noopener">Iniciar sesión</a><a class="mbtn" href="https://eventos.mercately.com/es/demo/" target="_blank" rel="noopener">Agenda una demo</a></div>
 </div></header>
 <main>
@@ -200,7 +201,7 @@ input[type=text],textarea{width:100%;border:1.5px solid #B2BEC7;border-radius:16
 </div></footer>
 <dialog id="edlg" aria-labelledby="et"><div class="snow" id="esnow" aria-hidden="true"></div><div class="wlc ewc"><p class="kk">Navidad 2026</p><div class="fx" id="efx"></div><h1 id="et">Completaste tu viaje de Navidad</h1><p class="wt">Gracias por abrir cada sorpresa con nosotros.</p><p class="wt">Nos vemos el próximo año, con nuevas razones para conectar.</p><p class="wt"><b>¡Feliz Navidad y próspero 2027!</b></p><button class="btn" id="eok" type="button">Cerrar</button></div></dialog>
 <dialog id="sdlg" aria-labelledby="sdt"><div class="dh"></div><div class="dc" id="sdc"></div></dialog>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"></div><button class="x" aria-label="Cerrar" id="cl">×</button><div class="dc" id="dc"></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"></div><button class="x" aria-label="Cerrar" id="cl">×</button><div class="dc" id="dc"></div><button class="more" id="more" type="button" aria-label="Ver más contenido"><span>Desliza para ver más ↓</span></button></dialog>
 <div class="toast" id="toast" role="status"></div>
 <details class="pv" id="pv" hidden><summary>Vista previa</summary>
   <p class="fine">Se oculta cuando el enlace de HubSpot trae ?nombre=</p>
@@ -337,7 +338,7 @@ function openDoor(n){
   const a=avail();
   if(n>a){toast(`Esta sorpresa se abre el ${n} de diciembre.`);return}
   opened.add(n);ls.set(key(),JSON.stringify([...opened]));track('navidad_casilla',{casilla:n});
-  S.cur=n;$('#dc').innerHTML=body(n)+nextBtn(n);if(!$('#dlg').open)$('#dlg').showModal();$('#dc').scrollTop=0;countUp($('#dc'));render();
+  S.cur=n;$('#dc').innerHTML=body(n)+nextBtn(n);if(!$('#dlg').open)$('#dlg').showModal();$('#dc').scrollTop=0;countUp($('#dc'));render();requestAnimationFrame(moreHint);
 }
 const sec=()=>SEC[S.sec]||SEC.otra;
 function pollBlock(id,q,opts,thanks){return `<p class="t">${q}</p><div class="opts" data-poll="${id}">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${o}</button>`).join('')}</div><div class="res" hidden data-res="${id}">${thanks}</div>`}
@@ -398,6 +399,8 @@ document.addEventListener('click',e=>{
 $('#consent').checked=ls.get('mrc_consent')==='1';
 $('#consent').addEventListener('change',e=>ls.set('mrc_consent',e.target.checked?'1':'0'));
 $('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+function moreHint(){const d=$('#dc');$('#dlg').classList.toggle('hasmore',d.scrollHeight-d.scrollTop-d.clientHeight>24)}
+$('#dc').addEventListener('scroll',moreHint);addEventListener('resize',moreHint);$('#more').addEventListener('click',()=>{const d=$('#dc');d.scrollBy({top:d.clientHeight*.7,behavior:'smooth'})});
 $('#dlg').addEventListener('close',()=>{if(S.cur===24){S.cur=0;$('#esnow').innerHTML=document.querySelector('.snow').innerHTML;$('#edlg').showModal()}else S.cur=0});
 $('#efx').innerHTML=FX[0];
 $('#edlg').addEventListener('click',e=>{if(e.target.id==='eok'||e.target===e.currentTarget){e.currentTarget.close();S.cur=0;if($('#dlg').open)$('#dlg').close()}});
