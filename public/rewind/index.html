@@ -43,7 +43,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700}
 .stats{display:grid;gap:8px}.stat{background:rgba(255,255,255,.12);border-radius:16px;padding:8px 16px;animation:pop .5s both;animation-delay:calc(var(--i,0)*.25s + .3s)}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
 .stat b{display:block;font-size:32px;color:var(--y300);line-height:1.2}.stat span{font-size:14px}
-.cons{display:flex;gap:8px;font-size:12px;opacity:.85;align-items:flex-start;cursor:pointer}
+.cons{font-size:12px;opacity:.75;margin-top:12px}
 .nav{position:absolute;z-index:5;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center}
 .nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(12,44,69,.35);color:#fff;font-size:16px;cursor:pointer}.nav button:disabled{opacity:.3}
 .demo{position:absolute;z-index:5;right:16px;top:32px;font-size:10px;background:var(--y300);color:var(--navy);padding:0 8px;border-radius:8px;font-weight:600}
@@ -199,7 +199,7 @@ const statsHtml=l=>`<div class="stats">${l.flatMap(c=>c.st).map((x,i)=>`<div cla
    Ambas: ?nombre= &empresa= &sector=   |  Clientes (datos 2026 validados por Customer Success):
    &conv= &ag= &ia= &opp= &desde=YYYY-MM-DD &m=12 valores separados por coma (conversaciones por mes) &can=WhatsApp:70,Instagram:20 &perfil=arquitectos|pioneros|maestros|estrategas|exploradores
    Si falta un dato, esa historia se omite: nunca se simulan cifras. Tarjetas para compartir: sin métricas privadas. */
-const CFG={endpoint:'',ctaUrl:'https://mercately.com',csUrl:''};
+const CFG={endpoint:'/api/evento',ctaUrl:'https://mercately.com',csUrl:''};
 const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const num=n=>Number(n).toLocaleString('es');
 const parseM=s=>{const a=(s||'').split(',').map(Number);return a.length===12&&a.every(x=>isFinite(x)&&x>=0)&&a.some(x=>x>0)?a:null};
@@ -213,14 +213,14 @@ const S={nombre:Q.get('nombre')||'',empresa:Q.get('empresa')||'',sec:Q.get('sect
  d:{conv:+Q.get('conv')||0,ag:+Q.get('ag')||0,ia:+Q.get('ia')||0,opp:+Q.get('opp')||0,desde:dm,perfil:Q.get('perfil')||'',m:parseM(Q.get('m')),can:parseC(Q.get('can'))},perfil:'',meta:'',reto:-1};
 const PREVIEW=Q.has('preview');const RID=/^[1-9]\d{0,8}$/.test(Q.get('r')||'')?Q.get('r'):'';
 const E=()=>esc(S.empresa||S.nombre||'tu negocio');
-const consentOK=()=>{try{return localStorage.getItem('mrc_consent')==='1'}catch(e){return false}};
+const consentOK=()=>true; /* responder implica aceptar el aviso que se muestra junto a la pregunta */
 function track(e,d,priv){
  if(priv&&!consentOK())return;
  try{(window._hsq=window._hsq||[]).push(['trackCustomBehavioralEvent',{name:e,properties:Object.assign({aud:AUD,sector:S.sec},d||{})}])}catch(x){}
- if(priv&&CFG.endpoint)try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({e,aud:AUD,sector:S.sec,cid:Q.get('cid')||'',d}))}catch(x){}}
+ if(priv&&CFG.endpoint&&!PREVIEW)try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({e,aud:AUD,sector:S.sec,r:RID,d}))}catch(x){}}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
 const cnt=n=>`<div class="num cnt" data-v="${n}">0</div>`;
-const consentBox=()=>`<label class="cons"><input type="checkbox" id="cs" ${consentOK()?'checked':''}> <span>Permito que Mercately use mi respuesta para personalizar nuestro contacto.</span></label>`;
+const consentBox=()=>`<p class="cons">Al responder, permites que Mercately use tu respuesta para personalizar nuestro contacto.</p>`;
 const yrs=()=>{const d=S.d.desde&&new Date(S.d.desde+'T12:00:00');return d&&!isNaN(d)&&d.getFullYear()<=2026?d.getFullYear():0};
 const days=()=>{const d=S.d.desde&&new Date(S.d.desde+'T12:00:00');if(d&&d.getFullYear()===2026)return Math.max(1,Math.round((new Date('2026-12-31T12:00:00')-d)/864e5));return 365};
 const nameSec=()=>LBL[S.sec]&&S.sec!=='otra'?LBL[S.sec].toLowerCase():'tu industria';
@@ -242,7 +242,7 @@ function build(){
   else if(d.ia>0)L.push({bg:'bgB',h:()=>`<p class="k">Agente IA</p>${cnt(d.ia)}<h2>conversaciones acompañadas por tu Agente IA.</h2>`});
   if(d.can.length){const mx=d.can[0][1];L.push({bg:'bgV',h:()=>`<p class="k">Tu top de canales</p><h2>Donde más conversó tu comunidad.</h2>${d.can.map((c,k)=>`<div class="rk"><b>${k+1}</b><div><span>${esc(c[0])} · ${c[1]}%</span><div class="rb" style="--w:${c[1]/mx*100}%;--i:${k}"></div></div></div>`).join('')}`})}
   if(d.opp>0)L.push({bg:'bgY',h:()=>`<p class="k">Oportunidades</p>${cnt(d.opp)}<h2>oportunidades para seguir creciendo.</h2>`});
-  L.push({bg:'bgL',ia:1,h:()=>{S.perfil=S.perfil||(PERF[d.perfil]?d.perfil:'');const p=PERF[S.perfil];return `<p class="k">Tu identidad conversacional</p>`+(p?`<h2>${p[0]}</h2><p>${p[1]}</p>${share('Compartir mi identidad')}`:`<h2>¿Cuál describe mejor a tu equipo?</h2><div class="opts">${Object.entries(PERF).map(([k,v])=>`<button class="opt" data-perf="${k}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}</div>`)}});
+  L.push({bg:'bgL',ia:1,h:()=>{S.perfil=S.perfil||(PERF[d.perfil]?d.perfil:'');const p=PERF[S.perfil];return `<p class="k">Tu identidad conversacional</p>`+(p?`<h2>${p[0]}</h2><p>${p[1]}</p>${share('Compartir mi identidad')}`:`<h2>¿Cuál describe mejor a tu equipo?</h2><div class="opts">${Object.entries(PERF).map(([k,v])=>`<button class="opt" data-perf="${k}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}</div>${consentBox()}`)}});
   L.push(...chapters());
   L.push(ticker());
   L.push({bg:'bgV',ia:1,h:()=>`<p class="k">Propósito</p><h2>2026 fue parte de la historia. 2027 todavía está por escribirse.</h2><p>¿Qué gran meta vamos a construir juntos?</p><div class="opts">${METAS.map(m=>`<button class="opt ${S.meta===m?'sel':''}" data-meta="${esc(m)}">${m}</button>`).join('')}</div>${consentBox()}`});
@@ -312,7 +312,7 @@ st.addEventListener('click',e=>{
  if(b.hasAttribute('data-open')){const g=$('#sl .gift');if(g)g.classList.add('op');b.disabled=true;track('rewind_regalo_abierto');return void setTimeout(()=>show(i+1),950)}
  if(b.dataset.sec){S.sec=b.dataset.sec;track('rewind_sector',{sector:S.sec});L=build();return show(i+1)}
  if(b.dataset.m!==undefined){const k=+b.dataset.m;document.querySelectorAll('.bar').forEach(x=>x.classList.toggle('sel',x===b));const mx=Math.max(...S.d.m);$('#bi').innerHTML=`<b>${MES[k]}</b>: ${num(S.d.m[k])} conversaciones.${S.d.m[k]===mx?' Tu mes más intenso.':''}`;return}
- if(b.dataset.perf){S.perfil=b.dataset.perf;track('rewind_perfil',{perfil:S.perfil});return show(i)}
+ if(b.dataset.perf){S.perfil=b.dataset.perf;track('rewind_perfil',{perfil:S.perfil},1);return show(i)}
  if(b.dataset.meta){S.meta=b.dataset.meta;track('rewind_meta2027',{meta:S.meta},1);return show(i+1)}
  if(b.dataset.reto!==undefined){S.reto=+b.dataset.reto;track('rewind_reto',{reto:RETOS[S.reto][0]},1);return show(i+1)}
  if(b.hasAttribute('data-share'))return shareNow();
